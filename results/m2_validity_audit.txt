@@ -1,0 +1,10 @@
+count=2,700,000
+  reads=1,889,648  writes=810,352  (pure-write workloads issue 2,700,000 writes)
+  distinct LPNs ever written = 534,171 / 900,000 = 59.4%
+  READs to never-written LPNs = 1,245,040 = 65.9% of reads
+  -> those all route to channel 0 and still cost t_read
+count=9,000,000
+  reads=6,300,220  writes=2,699,780  (pure-write workloads issue 2,700,000 writes)
+  distinct LPNs ever written = 855,093 / 900,000 = 95.0%
+  READs to never-written LPNs = 1,991,782 = 31.6% of reads
+  -> those all route to channel 0 and still cost t_read

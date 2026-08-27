@@ -1,0 +1,6 @@
+build/
+*.o
+__pycache__/
+# regenerable from results/ch5_trace_manifest.json (1.73 GB)
+traces/
+events/

@@ -1,0 +1,301 @@
+{
+  "project": {
+    "name": "Pressure-Gated GC",
+    "description": "Free-space-urgency-driven queue gate for SSD FTL garbage collection, evaluated against a causally corrected queue-aware baseline",
+    "chapters_completed": "1-6B",
+    "headline": "At alpha=0.5, aggregate-mean p99 fell 21.2% while WAF rose 4.6% under the preregistered bursty OVERLOAD trace; strongly coupled to a 7.9% completion-throughput increase and faster post-arrival backlog drainage. No benefit under sustained rand_write saturation.",
+    "headline_scope": [
+      "not a steady-state NAND service-latency claim",
+      "aggregate-mean Pareto classification over 10 paired seeds",
+      "no alpha dominates the baseline (WAF always rises)",
+      "alpha=1.0 dominated by alpha=0.5 and alpha=0.75",
+      "alpha=0.5 vs 0.75 numerically near-tied in WAF, equivalence not tested",
+      "simulator only, synthetic traces, no firmware/NVMe/real-NAND validation"
+    ]
+  },
+  "repository": {
+    "private_branch": "research/pressure-gated-gc",
+    "public_snapshot_ref": "b6a30b636320e653d7dc1c50c2f5c459ab48b3c0",
+    "public_snapshot_modified": true,
+    "private_worktree_clean": false
+  },
+  "commits": {
+    "head": "544bcf54e4aa999f5f69489aeb83f04dce53c4a4",
+    "chapter_commits": [
+      "544bcf5 exp(ftl): draw only nondominated points on the frontier line",
+      "319784a exp(ftl): mark the collapsed alpha point on the rand_write frontier",
+      "f34e353 exp(ftl): run preregistered pressure-gated GC frontier",
+      "bbbf663 feat(ftl): add pressure-gated GC instrumentation and equivalence tests",
+      "9bea452 fix(ftl): charge GC from max(busy_until, decision_time), never backdated",
+      "5d7c4d4 fix(ftl): p99 column was labeled ms but holds seconds (5.82e11 ns = 582 s)"
+    ],
+    "unpushed_count": 5
+  },
+  "environment": {
+    "os": "Linux 7.0.0-28-generic",
+    "python": "3.12.3",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cpu_count": 8
+  },
+  "trace_inventory": {
+    "count": 20,
+    "generator_sha256": "2ca39669e0966960fa5f0accc706dc37e5995f44ba5f9d442322f2405eeccb1d",
+    "common_args": {
+      "capacity_pages": 900000,
+      "count": 2700000,
+      "working_set_frac": 1.0,
+      "qd": 16
+    },
+    "total_bytes": 1729636398,
+    "patterns": [
+      "bursty_write",
+      "rand_write"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "manifest": {
+      "path": "results/private/ch5/manifests/ch5_trace_manifest.json",
+      "bytes": 16847,
+      "sha256": "b44ee82b2ccce454c90f8355950f56e65bec65821c0078cbb73992dd0b258a45",
+      "classification": "reused",
+      "source_dependencies": [
+        "experiments/freeze_ch5_traces.py"
+      ]
+    }
+  },
+  "raw_result_inventory": {
+    "runs": 80,
+    "runs_file": {
+      "path": "results/private/ch5/raw/ch5_runs.csv",
+      "bytes": 28853,
+      "sha256": "ef37debb5d8e5212ea38b1dc5a5829cb6c2dd4bb046ee0180b5f55487a041eb4",
+      "classification": "reused",
+      "source_dependencies": [
+        "experiments/run_ch5_matrix.sh"
+      ]
+    },
+    "provenance": {
+      "path": "results/private/ch5/raw/ch5_provenance.csv",
+      "bytes": 23936,
+      "sha256": "528f283d6bafa1aa56ac2f70eb07f97dcdf39f10ff39257406ff374295907546",
+      "classification": "reused",
+      "source_dependencies": [
+        "experiments/run_ch5_matrix.sh"
+      ]
+    },
+    "m2_status": {
+      "status": "REGISTERED BUT NOT RUN",
+      "reason": "unmapped-read / warm-up / write-pressure confound; see results/private/ch5/preflight/m2_audit.txt"
+    }
+  },
+  "analysis_scripts": {
+    "freeze_traces": {
+      "path": "experiments/freeze_ch5_traces.py",
+      "bytes": 3458,
+      "sha256": "058762517447506398d2fcc9878542c6b871a8e431974823939010ddef6c8cb3",
+      "classification": "reused",
+      "source_dependencies": []
+    },
+    "run_matrix": {
+      "path": "experiments/run_ch5_matrix.sh",
+      "bytes": 2413,
+      "sha256": "f6492de1102bcb1b6b10408a5498038244bb868a2bb3b844d95848f90822dd1c",
+      "classification": "reused",
+      "source_dependencies": []
+    },
+    "analyze_frontier": {
+      "path": "analysis/analyze_ch5_frontier.py",
+      "bytes": 11585,
+      "sha256": "ec15c6ce98fbad3e7ed0cf6b0923dc4c93e78dd373bfe517ec82b59ded5f4b3b",
+      "classification": "reused",
+      "source_dependencies": []
+    },
+    "plot_ch5_frontier": {
+      "path": "analysis/plot_ch5_frontier.py",
+      "bytes": 4041,
+      "sha256": "e680a7f85703c51edff4172931a4d67ea49b0d64fcf862e148bdb7ae924e98bb",
+      "classification": "reused",
+      "source_dependencies": []
+    },
+    "build_ch6_package": {
+      "path": "analysis/build_ch6_package.py",
+      "bytes": 5182,
+      "sha256": "9cbcd53092c4b108f7de4034fb7859c5e890ee14f20f65bc3f71c001e5f97e7e",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "plot_ch6_figures": {
+      "path": "analysis/plot_ch6_figures.py",
+      "bytes": 6947,
+      "sha256": "438974140e44846c26f22f2ecd6485683ca7c9e95b9b5661a512ed0508976ad4",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "build_ch6_manifest": {
+      "path": "analysis/build_ch6_manifest.py",
+      "bytes": 8306,
+      "sha256": "f495679724edd1ec080928341c525bde424bc8ec06381d8074b0acd56cd14071",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "verify_ch6_package": {
+      "path": "analysis/verify_ch6_package.py",
+      "bytes": 6869,
+      "sha256": "fff32cd709cfb830ebacef873324e6363521a77b31145a85efd91deb18872d65",
+      "classification": "generated",
+      "source_dependencies": []
+    }
+  },
+  "derived_tables": {
+    "overload_audit": {
+      "path": "results/private/ch6/overload_audit.csv",
+      "bytes": 2107,
+      "sha256": "a6d16d1c11969a1226947eabf2cc0100830945682de6c43eb7364ded4668266a",
+      "classification": "generated",
+      "source_dependencies": [
+        "results/private/ch5/raw/ch5_runs.csv"
+      ]
+    },
+    "pareto_points_unrounded": {
+      "path": "results/private/ch6/pareto_points_unrounded.json",
+      "bytes": 515,
+      "sha256": "ac69e9ba5486120be9fd6559cd5714818182310eb361216c112a3d5ec6fd9fa2",
+      "classification": "generated",
+      "source_dependencies": [
+        "results/private/ch5/raw/ch5_runs.csv"
+      ]
+    },
+    "claim_evidence_matrix": {
+      "path": "results/private/ch6/claim_evidence_matrix.csv",
+      "bytes": 7572,
+      "sha256": "67adb8c832b86d5eee25ac1e4d0c47db33c12ad2c0a50866fb14f55e1deb2f2d",
+      "classification": "generated",
+      "source_dependencies": [
+        "results/private/ch5/raw/ch5_runs.csv"
+      ]
+    }
+  },
+  "figures": {
+    "causal_accounting_before_after": {
+      "path": "figures/private/ch6/causal_accounting_before_after.png",
+      "bytes": 185341,
+      "sha256": "0959aa9ecfc8e58f3c532793c9ed4d5f314eb6f6dc25b45beff1cb89e8b344bd",
+      "classification": "generated",
+      "source_dependencies": [
+        "analysis/plot_ch6_figures.py",
+        "results/private/ch5/raw/ch5_runs.csv"
+      ]
+    },
+    "p99_waf_frontier_final": {
+      "path": "figures/private/ch6/p99_waf_frontier_final.png",
+      "bytes": 200484,
+      "sha256": "33a1249962c9d4184e1b301f5620005ca1586c8955fc8a877a7537478615872d",
+      "classification": "generated",
+      "source_dependencies": [
+        "analysis/plot_ch6_figures.py",
+        "results/private/ch5/raw/ch5_runs.csv"
+      ]
+    }
+  },
+  "documents": {
+    "technical_report": {
+      "path": "docs/private/ch6/pressure_gated_gc_technical_report.md",
+      "bytes": 15374,
+      "sha256": "8c9b80f112a715dd78ce68f6144bbecc6b3a5e7d0b0689aabef28c7df76d5e03",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "artifact_readme": {
+      "path": "docs/private/ch6/ARTIFACT_README.md",
+      "bytes": 3228,
+      "sha256": "7a5459f45040dff0a4dafff75391d26e74e49884289bf1c655226a5033930ca9",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "claims_and_limits": {
+      "path": "docs/private/ch6/CLAIMS_AND_LIMITS.md",
+      "bytes": 6563,
+      "sha256": "ccb6b3d6a41899514b18307e1b08544a5afd896d883c3809fcb8f162f2385a3d",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "one_page_brief_ko": {
+      "path": "docs/private/ch6/pressure_gated_gc_one_page_brief_ko.md",
+      "bytes": 4306,
+      "sha256": "7369e54f9f6a733605159d524e07c5fabd28bfee66f3b7fbb070974a2af0872f",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "interview_script_5min_ko": {
+      "path": "docs/private/ch6/interview_script_5min_ko.md",
+      "bytes": 4795,
+      "sha256": "b90a621c34802029b685e174bae742aefba3cb398d977f06be96368ccd3d4094",
+      "classification": "generated",
+      "source_dependencies": []
+    },
+    "interview_qa_ko": {
+      "path": "docs/private/ch6/interview_qa_ko.md",
+      "bytes": 7015,
+      "sha256": "4cc0646f1b68ede80c7afb7a61a28e66a90fca1a7c9e9ee5922c51b580f889d2",
+      "classification": "generated",
+      "source_dependencies": []
+    }
+  },
+  "standalone_html": {
+    "classification": "supplementary artifact (not one of the 11 required package files)",
+    "source_path": "lab/session-reports/ftl-project-explainer-standalone.html (outside repository)",
+    "package_path": "docs/private/ch6/ftl-project-explainer-standalone.html",
+    "bytes": 293230,
+    "sha256": "0e95fac2392d68408cb0bfa8615d28e51e4bd8e00ba63974bc2cbad6acf5c302",
+    "embedded_image_sha256": "d2bbf4ce702588f29cced4a41b6fd701135a485788246fdac11dc8a863d9e680",
+    "external_url_count": 0,
+    "script_count": 0,
+    "html_parse": "valid (no unclosed or mismatched tags)",
+    "anchor_validation": "1 anchors, all resolve"
+  },
+  "validation": {
+    "verifier": "analysis/verify_ch6_package.py",
+    "claims": 18,
+    "claims_with_missing_evidence": 0,
+    "simulator_runs_during_chapter6": 0,
+    "pareto_dominated_set": {
+      "bursty_write": [
+        "1.0"
+      ],
+      "rand_write": [
+        "1.0"
+      ],
+      "scope": "unrounded aggregate means over 10 paired seeds; seed-wise dominance not computed"
+    },
+    "overload_check": "abs(drain_reduction - p99_reduction) = 0.590 s at alpha=0.5 (numerical relationship, not causal identification)"
+  },
+  "known_limitations": [
+    "p99 is end-to-end completion latency on an overload trace (offered ~1.45-1.56x observed completion throughput), not steady-state NAND service latency",
+    "Pareto classification is aggregate-mean only; seed-wise dominance was not computed",
+    "alpha=0.5 and alpha=0.75 are numerically near-tied in WAF; equivalence was not tested",
+    "mechanism is partially supported (H2) and not causally isolated (H3)",
+    "dynamic self-stabilisation was not independently identified (H5)",
+    "mix_70r30w registered but not run: unmapped-read / warm-up / write-pressure confound",
+    "simulator only: no real NAND, NVMe stack, firmware, wear levelling, read disturb, ECC or bad-block management",
+    "channel-granularity parallelism only; no multi-plane or superblock modelling",
+    "synthetic traces; one geometry and one OP point in the confirmatory matrix"
+  ],
+  "external_actions": {
+    "public_push": false,
+    "private_push": false,
+    "public_result_disclosure": false,
+    "paper_submission": false,
+    "artifact_publication": false,
+    "new_simulation_runs": 0
+  }
+}
